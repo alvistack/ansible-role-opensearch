@@ -1,4 +1,4 @@
-# Ansible Role for OBS CLI
+# Ansible Role for OpenSearch
 
 <a href="https://alvistack.com" title="AlviStack" target="_blank"><img src="/alvistack.svg" height="75" alt="AlviStack"></a>
 
