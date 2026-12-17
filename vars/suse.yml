@@ -1,0 +1,35 @@
+---
+
+# Copyright 2026 Wong Hoi Sing Edison <hswong3i@pantarei-design.com>
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+_rpm_key:
+  - key: https://artifacts.opensearch.org/publickeys/opensearch-release.pgp
+    fingerprint: A8B2D9E04CD51FEF6AA2DB53BA81D99981191457
+    state: present
+
+_yum_repository:
+  - file: opensearch-3.x
+    name: opensearch-3.x
+    description: OpenSearch 3.x
+    baseurl: https://artifacts.opensearch.org/releases/bundle/opensearch/3.x/yum
+    enabled: true
+    priority: "2"
+    module_hotfixes: true
+    gpgcheck: true
+    gpgkey: https://artifacts.opensearch.org/publickeys/opensearch-release.pgp
+    state: present
+
+_zypper:
+  - { state: latest, name: opensearch }
